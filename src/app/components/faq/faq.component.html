@@ -1,0 +1,19 @@
+<section class="section">
+<div class="section-label reveal-left">Perguntas Frequentes</div>
+  <h2 class="section-title reveal-up">Ficou alguma <em class="gold-underline">dúvida?.</em></h2>
+
+  <div class="faq-list">
+    @for (faq of faqs; track faq.question; let i = $index) {
+      <div class="faq-item reveal-up" [class]="'delay-' + (i + 1)" [class.open]="faq.open">
+        <button class="faq-question" (click)="toggle(faq)">
+          <span class="faq-num">{{ (i + 1).toString().padStart(2, '0') }}</span>
+          {{ faq.question }}
+          <span class="faq-icon"></span>
+        </button>
+        <div class="faq-answer">
+          <p>{{ faq.answer }}</p>
+        </div>
+      </div>
+    }
+  </div>
+</section>

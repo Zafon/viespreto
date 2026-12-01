@@ -1,0 +1,10 @@
+
+
+.parag{
+ margin-top: 40px;
+}
+
+
+@media (max-width: 900px) {
+  .fases-wrap { grid-template-columns: 1fr; gap: 48px; }
+}

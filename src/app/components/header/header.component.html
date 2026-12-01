@@ -1,0 +1,25 @@
+<header [class.scrolled]="scrolled">
+  <div class="header-inner">
+    <a href="#" class="logo">Neuro <span>Grana</span></a>
+
+    <nav class="nav-desktop">
+      <a href="#problema"      (click)="closeMenu()">O Problema</a>
+      <a href="#como-funciona" (click)="closeMenu()">Como Funciona</a>
+      <a href="#sobre"         (click)="closeMenu()">Sobre</a>
+      <a href="#faq"           (click)="closeMenu()">FAQ</a>
+      <a href="#cta" class="nav-cta" (click)="closeMenu()">Garantir Vaga</a>
+    </nav>
+
+    <button class="hamburger" [class.open]="menuOpen" (click)="toggleMenu()" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+
+  <nav class="nav-mobile" [class.open]="menuOpen">
+    <a href="#problema"      (click)="closeMenu()">O Problema</a>
+    <a href="#como-funciona" (click)="closeMenu()">Como Funciona</a>
+    <a href="#sobre"         (click)="closeMenu()">Sobre</a>
+    <a href="#faq"           (click)="closeMenu()">FAQ</a>
+    <a href="#cta" class="nav-cta" (click)="closeMenu()">Garantir Vaga</a>
+  </nav>
+</header>

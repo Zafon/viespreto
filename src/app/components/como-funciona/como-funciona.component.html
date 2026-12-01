@@ -1,0 +1,22 @@
+<section class="section">
+  <div class="section-label reveal-left">A Sessão Completa</div>
+
+  <h2 class="section-title reveal-up">
+    6 encontros individuais, ao vivo, <em class="gold-underline">no seu tempo</em>
+  </h2>
+  <p class="sec-sub reveal-up delay-2">
+    Cada encontro tem 90 minutos e um assunto. O próximo só é marcado quando o atual está resolvido: quem não tem dívida passa rápido por essa parte, quem tem muita fica o tempo que precisar. A ordem importa: não adianta falar de investimento antes de a reserva existir.
+  </p>
+
+  <div class="beneficios-grid">
+    @for (b of beneficios; track b.titulo; let i = $index) {
+      <div class="beneficio-card reveal-scale card-lift" [class]="'delay-' + (i % 3 + 1)">
+        <div class="beneficio-icon">{{ b.icon }}</div>
+        <div class="beneficio-titulo">{{ b.titulo }}</div>
+        <div class="beneficio-desc">{{ b.desc }}</div>
+      </div>
+    }
+  </div>
+</section>
+
+

@@ -1,0 +1,186 @@
+
+
+.parag{
+ margin-top: 40px;
+}
+
+
+.sec-sub {
+  max-width: 580px; text-align: center; color: var(--cinza);
+  font-size: 16px; line-height: 1.8; margin-top: 16px;
+}
+.sub-titulo{
+ margin-top: 30px;
+ color:#bd8b08
+}
+
+
+.ritmo-section {
+  width: 100%;
+  background: #101010;
+  color: #f3f0eb;
+  padding: 75px 6%;
+  box-sizing: border-box;
+  font-family: 'DM Sans', sans-serif;
+}
+
+.ritmo-container {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.section-label {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 35px;
+
+  color: #bd8b08;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+}
+
+.label-icon {
+  width: 9px;
+  height: 9px;
+  background: #bd8b08;
+  transform: rotate(45deg);
+}
+
+.ritmo-intro {
+  max-width: 850px;
+  margin-bottom: 30px;
+
+  p {
+    color: #c1bbb1;
+    font-size: 18px;
+    line-height: 1.9;
+    margin: 0;
+  }
+}
+
+.ritmo-list {
+  max-width: 900px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.ritmo-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 18px;
+
+  .check-icon {
+    color: #bd8b08;
+    font-size: 25px;
+    line-height: 1.5;
+    flex-shrink: 0;
+  }
+
+  p {
+    color: #aaa49b;
+    font-size: 17px;
+    line-height: 1.9;
+    margin: 0;
+  }
+
+  strong {
+    color: #f3f0eb;
+    font-weight: 700;
+  }
+}
+
+@media (max-width: 600px) {
+  .ritmo-section {
+    padding: 45px 22px;
+  }
+
+  .ritmo-intro p {
+    font-size: 15px;
+  }
+
+  .ritmo-item {
+    gap: 12px;
+
+    p {
+      font-size: 14px;
+      line-height: 1.8;
+    }
+  }
+}
+
+
+@media (max-width: 900px) {
+  .fases-wrap { grid-template-columns: 1fr; gap: 48px; }
+}
+
+
+
+
+.ritmo-intro {
+  max-width: 850px;
+  margin: 45px auto 38px;
+  text-align: center;
+  padding: 0 20px;
+
+  .ritmo-heading {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 18px;
+    margin-bottom: 20px;
+  }
+
+  h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 30px;
+    font-weight: 500;
+    color: #f3f0eb;
+    margin: 0;
+  }
+
+  .ritmo-line {
+    width: 35px;
+    height: 1px;
+    background: #bd8b08;
+    opacity: 0.8;
+  }
+
+  p {
+    max-width: 760px;
+    margin: 0 auto;
+
+    color: #aaa49b;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px;
+    line-height: 1.9;
+    font-weight: 400;
+  }
+
+  p span {
+    color: #d6a313;
+  }
+}
+
+@media (max-width: 600px) {
+  .ritmo-intro {
+    margin: 35px auto 30px;
+    padding: 0 10px;
+
+    h2 {
+      font-size: 20px;
+    }
+
+    p {
+      font-size: 12px;
+      line-height: 1.8;
+    }
+
+    .ritmo-line {
+      width: 22px;
+    }
+  }
+}

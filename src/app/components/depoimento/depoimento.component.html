@@ -1,0 +1,40 @@
+<section class="section fases-section">
+  <div class="section-label reveal-center">Depoimentos</div>
+ <h2 class="section-title reveal-up" style="align-self:center; text-align:center;">
+  O que dizem as pessoas que já sentaram comigo pra olhar o próprio dinheiro
+</h2>
+
+ <div class="publico-list">
+
+     <div class="depoimentos-grid">
+
+      <article
+        class="depoimento-card"
+        *ngFor="let depoimento of depoimentos">
+
+        <div class="card-header">
+
+          <span class="quote-icon">“</span>
+
+        </div>
+
+        <p class="depoimento-texto">
+          {{ depoimento.texto }}
+        </p>
+
+        <div class="card-footer">
+
+          <div class="footer-line"></div>
+
+          <div class="cliente-info">
+            <strong>{{ depoimento.nome }}</strong>
+            <span>{{ depoimento.identificacao }}</span>
+          </div>
+
+        </div>
+
+      </article>
+
+    </div>
+    </div>
+</section>

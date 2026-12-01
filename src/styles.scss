@@ -1,0 +1,361 @@
+/* ── GOOGLE FONTS no index.html ── */
+
+:root {
+  --preto:   #0A0A0A;
+  --quase:   #111111;
+  --carbono: #181818;
+  --grafite: #272727;
+  --cinza:   #5A5A5A;
+  --prata:   #9A9A9A;
+  --neve:    #F5F3EE;
+  --branco:  #FFFFFF;
+  --dourado: #b6860d;
+  --amarelo: #d3af37;
+
+  /* ── CORTE 2 CANTOS: sup-esq e inf-dir ── */
+  --cut-sm: polygon(12px 0%, 100% 0%, 100% calc(100% - 12px), calc(100% - 12px) 100%, 0% 100%, 0% 12px);
+  --cut-md: polygon(18px 0%, 100% 0%, 100% calc(100% - 18px), calc(100% - 18px) 100%, 0% 100%, 0% 18px);
+  --cut-lg: polygon(24px 0%, 100% 0%, 100% calc(100% - 24px), calc(100% - 24px) 100%, 0% 100%, 0% 24px);
+
+  /* ── OCTOGONAL (cards, fotos, containers) ── */
+  --octo-sm:  polygon(10px 0%, calc(100% - 10px) 0%, 100% 10px, 100% calc(100% - 10px), calc(100% - 10px) 100%, 10px 100%, 0% calc(100% - 10px), 0% 10px);
+  --octo-md:  polygon(16px 0%, calc(100% - 16px) 0%, 100% 16px, 100% calc(100% - 16px), calc(100% - 16px) 100%, 16px 100%, 0% calc(100% - 16px), 0% 16px);
+  --octo-lg:  polygon(22px 0%, calc(100% - 22px) 0%, 100% 22px, 100% calc(100% - 22px), calc(100% - 22px) 100%, 22px 100%, 0% calc(100% - 22px), 0% 22px);
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--preto);
+  color: var(--neve);
+  font-family: 'DM Sans', sans-serif;
+  font-size: 16px;
+  line-height: 1.7;
+  overflow-x: hidden;
+  text-align: center;
+}
+
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.5;
+}
+
+/* ══ BOTÃO OCTOGONAL ══ */
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  background: var(--dourado);
+  color: #fff;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  padding: 18px 40px;
+  border: none;
+  cursor: pointer;
+  text-decoration: none;
+  clip-path: var(--cut-md);
+  transition: background 0.25s, transform 0.2s;
+
+  &:hover {
+    background: var(--amarelo);
+    transform: translateY(-2px);
+  }
+
+  svg { flex-shrink: 0; }
+}
+
+/* ══ DIVISOR ══ */
+.divisor {
+  height: 1px;
+  background: linear-gradient(to right, transparent, var(--grafite) 30%, var(--grafite) 70%, transparent);
+  margin: 0 5vw;
+}
+
+/* ══ SEÇÃO GENÉRICA ══ */
+.section {
+  position: relative;
+  padding: 72px 5vw;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.section-label {
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--dourado);
+  margin-bottom: 48px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  align-self: flex-start;
+
+  &::before {
+    content: '';
+    width: 8px;
+    height: 8px;
+    background: var(--dourado);
+    clip-path: var(--cut-sm);
+    flex-shrink: 0;
+  }
+
+  &::after {
+    content: '';
+    flex: 1;
+    max-width: 60px;
+    height: 1px;
+    background: var(--grafite);
+  }
+}
+
+.section-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(32px, 4vw, 52px);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+  max-width: 680px;
+  margin-bottom: 24px;
+  text-align: center;
+  align-self: center;
+
+  em { font-style: italic; color: var(--dourado); }
+}
+
+.fase-titulo {
+  font-family: 'Playfair Display', serif;
+  font-size: 18px;
+  font-weight: 700;
+  margin-bottom: 8px;
+  color: var(--neve);
+}
+
+.fase-desc {
+  font-size: 15px;
+  color: var(--cinza);
+  line-height: 1.7;
+}
+
+/* ══ SECTION BG COLORS ══ */
+.sec-dark    { background: var(--preto);   position: relative; overflow: hidden; }
+.sec-carbon  { background: var(--carbono); position: relative; overflow: hidden; }
+.sec-quase   { background: var(--quase);   position: relative; overflow: hidden; }
+.sec-gold    {
+  background: linear-gradient(135deg, #150f00 0%, #0d0900 60%, var(--preto) 100%);
+  position: relative; overflow: hidden;
+}
+
+.sec-carbon, .sec-quase, .sec-gold, .sec-dark {
+  border-top: 1px solid rgba(39,39,39,0.5);
+}
+
+/* ══ SCROLL REVEAL ══ */
+.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+
+  &.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ══ ANIMAÇÕES ══ */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+@keyframes pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50%       { opacity: 0.4; transform: scale(1.4); }
+}
+@keyframes scrollPulse {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0.3; }
+}
+@keyframes hexFloat {
+  0%, 100% { transform: translateY(0px); }
+  50%       { transform: translateY(-12px); }
+}
+
+/* ══ RESPONSIVO ══ */
+@media (max-width: 480px) {
+  .section { padding: 64px 5vw; }
+  .section-title { font-size: clamp(28px, 7vw, 40px); }
+}
+
+/* ══════════════════════════════════════════
+   ANIMAÇÕES GLOBAIS AVANÇADAS
+══════════════════════════════════════════ */
+
+/* ── Reveal variants ── */
+.reveal-left {
+  opacity: 0; transform: translateX(-40px);
+  transition: opacity 0.8s ease, transform 0.8s ease;
+  &.visible { opacity: 1; transform: translateX(0); }
+}
+.reveal-right {
+  opacity: 0; transform: translateX(40px);
+  transition: opacity 0.8s ease, transform 0.8s ease;
+  &.visible { opacity: 1; transform: translateX(0); }
+}
+.reveal-scale {
+  opacity: 0; transform: scale(0.88);
+  transition: opacity 0.7s ease, transform 0.7s cubic-bezier(0.34,1.56,0.64,1);
+  &.visible { opacity: 1; transform: scale(1); }
+}
+.reveal-up {
+  opacity: 0; transform: translateY(40px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+  &.visible { opacity: 1; transform: translateY(0); }
+}
+
+/* ── Stagger delays ── */
+.delay-1 { transition-delay: 0.1s !important; }
+.delay-2 { transition-delay: 0.2s !important; }
+.delay-3 { transition-delay: 0.3s !important; }
+.delay-4 { transition-delay: 0.4s !important; }
+.delay-5 { transition-delay: 0.5s !important; }
+.delay-6 { transition-delay: 0.6s !important; }
+
+/* ── Linha dourada animada (underline) ── */
+.gold-underline {
+  position: relative; display: inline-block;
+  &::after {
+    content: ''; position: absolute; bottom: -4px; left: 0;
+    width: 0; height: 2px; background: var(--dourado);
+    transition: width 1.2s cubic-bezier(0.25, 1, 0.5, 1);
+  }
+  &.visible::after { width: 100%; }
+}
+
+/* ── Counter spin-in ── */
+@keyframes countUp {
+  from { opacity: 0; transform: translateY(20px) scale(0.8); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* ── Shimmer sweep ── */
+@keyframes shimmer {
+  0%   { background-position: -200% center; }
+  100% { background-position: 200% center; }
+}
+
+.shimmer-text {
+  background: linear-gradient(90deg, var(--neve) 0%, var(--amarelo) 40%, var(--neve) 60%, var(--neve) 100%);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: shimmer 4s linear infinite;
+}
+
+/* ── Float animation (hexágonos bg) ── */
+@keyframes hexFloat {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  33%       { transform: translateY(-16px) rotate(1deg); }
+  66%       { transform: translateY(-8px) rotate(-1deg); }
+}
+
+/* ── Glow pulse ── */
+@keyframes glowPulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(182,134,13,0); }
+  50%       { box-shadow: 0 0 24px 6px rgba(182,134,13,0.18); }
+}
+
+.glow-hover {
+  transition: box-shadow 0.4s ease;
+  &:hover { animation: glowPulse 2s ease infinite; }
+}
+
+/* ── Border draw animation ── */
+@keyframes borderDraw {
+  from { clip-path: inset(0 100% 0 0); }
+  to   { clip-path: inset(0 0% 0 0); }
+}
+
+/* ── Typewriter cursor ── */
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0; }
+}
+
+/* ── Card lift ── */
+.card-lift {
+  transition: transform 0.35s cubic-bezier(0.34,1.56,0.64,1),
+              box-shadow 0.35s ease,
+              outline-color 0.3s ease;
+  &:hover {
+    transform: translateY(-8px) scale(1.02);
+    box-shadow: 0 20px 48px rgba(0,0,0,0.4), 0 0 20px rgba(182,134,13,0.1);
+  }
+}
+
+/* ── Floating dot particle ── */
+@keyframes floatDot {
+  0%   { transform: translateY(0) translateX(0) scale(1); opacity: 0.6; }
+  25%  { transform: translateY(-30px) translateX(10px) scale(1.1); opacity: 1; }
+  50%  { transform: translateY(-10px) translateX(-8px) scale(0.9); opacity: 0.7; }
+  75%  { transform: translateY(-40px) translateX(5px) scale(1.05); opacity: 0.9; }
+  100% { transform: translateY(0) translateX(0) scale(1); opacity: 0.6; }
+}
+
+/* ── Section entrance line ── */
+.section-line-in {
+  position: relative;
+  &::before {
+    content: ''; position: absolute; top: 0; left: 5vw; right: 5vw;
+    height: 1px; background: var(--dourado);
+    transform: scaleX(0); transform-origin: left;
+    transition: transform 1s cubic-bezier(0.25,1,0.5,1);
+  }
+  &.visible::before { transform: scaleX(1); }
+}
+
+/* ── Number counter animation ── */
+.stat-animated {
+  .stat-val {
+    animation: countUp 0.8s cubic-bezier(0.34,1.56,0.64,1) both;
+  }
+  &.delay-1 .stat-val { animation-delay: 0.1s; }
+  &.delay-2 .stat-val { animation-delay: 0.25s; }
+  &.delay-3 .stat-val { animation-delay: 0.4s; }
+}
+
+/* ── Scroll indicator bounce ── */
+@keyframes scrollBounce {
+  0%, 100% { transform: translateY(0); }
+  50%       { transform: translateY(8px); }
+}
+
+.scroll-hint {
+  position: absolute; bottom: 32px; left: 50%; transform: translateX(-50%);
+  display: flex; flex-direction: column; align-items: center; gap: 6px;
+  opacity: 0; animation: fadeIn 1s ease 1.5s forwards;
+
+  span {
+    font-family: 'DM Mono', monospace; font-size: 9px;
+    letter-spacing: 0.15em; text-transform: uppercase; color: var(--cinza);
+  }
+
+  .bounce-arrow {
+    color: var(--dourado); animation: scrollBounce 1.5s ease infinite;
+    font-size: 18px;
+  }
+}
